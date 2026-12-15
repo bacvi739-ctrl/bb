@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import { TANKS, GENERATIONS, GLOSSARY } from './tanks-data.js';
+import { renderBattleView, cleanupBattleView, setSelectedBattleTank } from './battle.js';
 
 const STORAGE_COMPARE_KEY = 'armored_journal_compare_v1';
 const STORAGE_SAVED_KEY = 'armored_journal_saved_v1';
@@ -188,7 +189,7 @@ function parseHash() {
       state.route = 'catalog';
       state.tankId = null;
     }
-  } else if (raw === 'compare' || raw === 'timeline' || raw === 'glossary') {
+  } else if (raw === 'compare' || raw === 'timeline' || raw === 'glossary' || raw === 'battle') {
     state.route = raw;
     state.tankId = null;
   } else {
@@ -795,7 +796,10 @@ function renderTankDetailView(tankId) {
           </dl>
 
           <div class="detail-action-row">
-            <button type="button" class="btn btn-primary ${inCompare ? 'btn-active' : ''}" id="detail-compare-btn">
+            <button type="button" class="btn btn-primary" id="detail-battle-btn">
+              駕駛本車出擊演習
+            </button>
+            <button type="button" class="btn ${inCompare ? 'btn-active' : ''}" id="detail-compare-btn">
               ${inCompare ? '已納入戰力對比（點擊移除）' : '加入戰力對比'}
             </button>
             <button type="button" class="btn ${isSaved ? 'btn-active' : ''}" id="detail-save-btn">
@@ -914,6 +918,10 @@ function renderTankDetailView(tankId) {
     });
   }
 
+  document.getElementById('detail-battle-btn')?.addEventListener('click', () => {
+    setSelectedBattleTank(tank.id);
+    navigateTo('#battle');
+  });
   document.getElementById('detail-compare-btn')?.addEventListener('click', () => toggleCompare(tank.id));
   document.getElementById('detail-save-btn')?.addEventListener('click', () => toggleSaved(tank.id));
 }
@@ -1369,6 +1377,10 @@ function renderCurrentView() {
   updateNavActiveState();
   updateHeaderCompareCount();
 
+  if (state.route !== 'battle') {
+    cleanupBattleView();
+  }
+
   if (state.route === 'tank' && state.tankId) {
     renderTankDetailView(state.tankId);
   } else if (state.route === 'compare') {
@@ -1377,6 +1389,8 @@ function renderCurrentView() {
     renderTimelineView();
   } else if (state.route === 'glossary') {
     renderGlossaryView();
+  } else if (state.route === 'battle') {
+    renderBattleView(appMain);
   } else {
     renderCatalogView();
   }

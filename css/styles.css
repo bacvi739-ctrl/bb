@@ -1651,6 +1651,226 @@ a {
 }
 
 /* ==========================================================================
+   2D Tank Combat Simulator (實戰演習)
+   ========================================================================== */
+
+.battle-menu-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.battle-select-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.battle-tank-preview {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.battle-tank-preview img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+}
+
+.battle-tank-preview h3 {
+  margin: 4px 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.mission-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.mission-option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-settle),
+    background-color var(--duration-fast) var(--ease-settle);
+}
+
+.mission-option:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.mission-option.is-active {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-primary-tint);
+}
+
+.mission-option strong {
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.mission-option span {
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.controls-guide {
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.controls-guide ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.controls-guide li {
+  margin-bottom: 4px;
+}
+
+.battle-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background-color: #1f1e1a;
+  color: #faf8f4;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(250, 248, 244, 0.14);
+}
+
+.hud-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 11px;
+  color: rgba(250, 248, 244, 0.65);
+}
+
+.hud-val {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-actions .btn {
+  background-color: rgba(250, 248, 244, 0.1);
+  border-color: rgba(250, 248, 244, 0.28);
+  color: #faf8f4;
+}
+
+.hud-actions .btn:hover {
+  background-color: rgba(250, 248, 244, 0.2);
+}
+
+.battle-canvas-stage {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: #262821;
+}
+
+#battle-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.battle-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(18, 17, 15, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.battle-overlay-card {
+  max-width: 480px;
+  width: 100%;
+  padding: 24px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+}
+
+.battle-overlay-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.battle-overlay-card p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.battle-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.touch-controls-bar {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.touch-drive-pad,
+.touch-fire-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
    Responsive Breakpoints & Motion Preferences
    ========================================================================== */
 
@@ -1658,7 +1878,8 @@ a {
   .hero-grid,
   .detail-hero-grid,
   .detail-two-col,
-  .compare-visual-grid {
+  .compare-visual-grid,
+  .battle-menu-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1672,6 +1893,9 @@ a {
 }
 
 @media (max-width: 720px) {
+  .battle-tank-preview {
+    grid-template-columns: 1fr;
+  }
   .header-inner {
     padding: 10px 16px;
     gap: 14px;
