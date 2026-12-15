@@ -1,0 +1,6 @@
+{
+  "name": "裝甲誌 · 主力戰車機體資料庫",
+  "description": "純 HTML、CSS 與 JavaScript 建構之主力戰車（MBT）機體圖鑑、多車戰力對比、世代演進與裝甲技術百科單頁式靜態資料庫。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

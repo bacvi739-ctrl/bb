@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>裝甲誌 · 主力戰車機體資料庫</title>
+    <meta
+      name="description"
+      content="純 HTML、CSS 與 JavaScript 建構之主力戰車（MBT）機體圖鑑、多車戰力對比、世代演進與裝甲技術百科單頁式靜態資料庫。"
+    />
+    <meta property="og:title" content="裝甲誌 · 主力戰車機體資料庫" />
+    <meta
+      property="og:description"
+      content="收錄全球十四款經典與現役主力戰車（MBT）完整技術規格、實車圖鑑、五維戰力雷達對比與世代演進年表。"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#app-main">跳至主要內容</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#catalog" class="brand-wordmark" data-route="catalog">裝甲誌</a>
+
+        <nav class="main-nav" aria-label="主導覽列">
+          <a href="#catalog" class="nav-link" data-nav="catalog">機體圖鑑</a>
+          <a href="#compare" class="nav-link" data-nav="compare">戰力對比</a>
+          <a href="#timeline" class="nav-link" data-nav="timeline">世代演進</a>
+          <a href="#glossary" class="nav-link" data-nav="glossary">技術百科</a>
+        </nav>
+
+        <div class="header-action-zone">
+          <button type="button" id="header-compare-btn" class="header-cta">
+            對比清單 (<span id="header-compare-count" class="tabular-nums">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="app-main" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-block">
+          <p class="footer-title">裝甲誌 · 主力戰車機體資料庫</p>
+          <p class="footer-note">
+            純靜態單頁架構（HTML5 / CSS3 / Vanilla JavaScript），全本地圖資與規格檔案整理。影像來源為各國國防部公開檔案及 Wikimedia Commons 授權圖庫。
+          </p>
+        </div>
+        <div class="footer-links" aria-label="頁尾導覽">
+          <a href="#catalog" class="footer-link">機體圖鑑</a>
+          <a href="#compare" class="footer-link">戰力對比</a>
+          <a href="#timeline" class="footer-link">世代演進</a>
+          <a href="#glossary" class="footer-link">技術百科</a>
+          <button type="button" id="back-to-top-btn" class="footer-link-btn">返回頁首</button>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-caption"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-toolbar">
+          <span id="lightbox-caption" class="lightbox-caption"></span>
+          <button
+            type="button"
+            id="lightbox-close-btn"
+            class="lightbox-close"
+            aria-label="關閉放大檢視"
+          >
+            關閉
+          </button>
+        </div>
+        <figure class="lightbox-figure">
+          <img id="lightbox-img" src="" alt="" referrerpolicy="no-referrer" />
+        </figure>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
